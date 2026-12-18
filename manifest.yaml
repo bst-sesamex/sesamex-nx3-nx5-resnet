@@ -1,0 +1,331 @@
+# Model index of this branch: task -> model -> chip -> package directories, with per-file SHA256.
+# Used by tools/zoo.py (list / verify / smoke / bench / chain).
+schema_version: 1
+repo: sesamex-nx3-nx5-resnet
+platform_group: nx3-nx5
+branch: bstnnx-8.3.1
+bstnnx:
+  version: 8.3.1
+  comp_version: 8.3.1-de1720ad
+runtime:
+  a1000:
+    libbsnnrt: 0.13.0
+    bstnpu: 0.1.5
+    pybsnn: 0.2.0+0.13.0
+    os: 2.1.0_20261117-001338_371859
+  c1200:
+    libbsnnrt: 0.13.0
+    bstnpu: 0.2.3
+    pybsnn: 0.2.0+0.13.0
+    os: V2.1.1_20261210-224245_391612
+license:
+  code: MIT
+  third_party:
+  - component: ImageNet weights
+    source: pytorch/vision (torchvision)
+    url: https://github.com/pytorch/vision
+    license: BSD-3-Clause
+  - component: CIFAR-10 weights
+    source: Black Sesame Technologies
+    url: null
+    license: MIT (this repository)
+  - component: Training data
+    source: ImageNet-1k (non-commercial research use); CIFAR-10
+    url: https://image-net.org/download
+    license: Non-commercial research
+conversion_inputs:
+  included:
+  - path: conversion/assets/resnet18/resnet18_cifar10.onnx
+    size: 44720080
+    sha256: 22a24cff9c9c5391385a49a551e3ea748cab523217cbf619168e26cc771a7fad
+  - path: conversion/assets/resnet34/resnet34_cifar10.onnx
+    size: 85148129
+    sha256: 49597c32c0af35c3bd322da0c2566c810fa1a725a2ec5fe6fc3da37a5cc7174b
+  - path: conversion/assets/resnet18/resnet18-f37072fd.pth
+    size: 46830571
+    sha256: f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec
+  - path: conversion/assets/resnet18/resnet18.onnx
+    size: 46757278
+    sha256: 5b7806d88c99b16c3cdede88646b054554adb5cb85be8c33d745464e9b7ff211
+  - path: conversion/assets/resnet34/resnet34-b627a593.pth
+    size: 87319819
+    sha256: b627a593bcbe140c234610266fe4f8ae95ea42fc881d091c9b6052e6b1d0590f
+  - path: conversion/assets/resnet34/resnet34.onnx
+    size: 87189754
+    sha256: 8a9c7f0430c5c6912e2fe8200149ce74201ba1af049f6ab53f511662db7bbebc
+  not_included: []
+tasks:
+  classify:
+  - resnet18
+  - resnet18-cifar10
+  - resnet34
+  - resnet34-cifar10
+models:
+  resnet18:
+    task: classify
+    chips:
+      a1000:
+        parts:
+        - package: resnet18-a1000
+          stage: null
+          path: model/a1000/resnet18-a1000
+          config: conversion/configs/a1000/resnet18-a1000/classify.yaml
+          benchmark: benchmarks/a1000/resnet18-a1000/classify.md
+          model_uid: 3447884063
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 256
+            - 224
+            - 3
+            - 1
+          n_outputs: 1
+          size: 11779459
+          files:
+            resnet18.ModelGraph.bin: bfad4020b9e4489129fac7775a1e6af2d8dad6419671103a7db2712247825c08
+            resnet18.ModelGraph.bin.txt: f9f55ecc3dc81ac44e66051fa8c3a246cb6d36961e4ed7f5a3b3e3d8443b4bd5
+            resnet18.meta: 4b549e220b3b614a6c6f041bd46141ea38958af6e2e49cf5a0ef79afad6c5551
+            resnet18.sdag.bin: 5f26df8b55cbcce96a2fc02a79fea5764059a2ae081c4a84ca83e00db52a4a43
+            weights.bin: c9531abe8ba1f146367c39b65446a133a907b318b15700c497b92c86ef645ea7
+          board_status: supported
+      c1200:
+        parts:
+        - package: resnet18-c1200
+          stage: null
+          path: model/c1200/resnet18-c1200
+          config: conversion/configs/c1200/resnet18-c1200/classify.yaml
+          benchmark: benchmarks/c1200/resnet18-c1200/classify.md
+          model_uid: 1881890262
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 256
+            - 224
+            - 3
+            - 1
+          n_outputs: 1
+          size: 11779393
+          files:
+            resnet18.ModelGraph.bin: bfad4020b9e4489129fac7775a1e6af2d8dad6419671103a7db2712247825c08
+            resnet18.ModelGraph.bin.txt: f9f55ecc3dc81ac44e66051fa8c3a246cb6d36961e4ed7f5a3b3e3d8443b4bd5
+            resnet18.meta: 89997ee4f885317c78ee6e9528931e4d5219b8b64323f5610ffb7aa34efea392
+            resnet18.sdag.bin: c55097c351873f95c5a61529856ebde828bd976c206f29b0525a18d99cccba7d
+            weights.bin: d59313deaba4ab3e327a29bd5529df8cd100a7b715cb886722f2f3acb2144e2a
+          board_status: supported
+  resnet18-cifar10:
+    task: classify
+    chips:
+      a1000:
+        parts:
+        - package: resnet18-cifar10-a1000
+          stage: null
+          path: model/a1000/resnet18-cifar10-a1000
+          config: conversion/configs/a1000/resnet18-cifar10-a1000/classify.yaml
+          benchmark: benchmarks/a1000/resnet18-cifar10-a1000/classify.md
+          model_uid: 2967446377
+          inputs:
+          - name: input
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 256
+            - 224
+            - 3
+            - 1
+          n_outputs: 1
+          size: 11263231
+          files:
+            resnet18.ModelGraph.bin: bfad4020b9e4489129fac7775a1e6af2d8dad6419671103a7db2712247825c08
+            resnet18.ModelGraph.bin.txt: f9f55ecc3dc81ac44e66051fa8c3a246cb6d36961e4ed7f5a3b3e3d8443b4bd5
+            resnet18.meta: af83c3a7c796bff85f44bdbfbf95fb9d6e7e6fb7a6c1ffa896a0718decc33ddd
+            resnet18.sdag.bin: 23dcf7ec2b7c690b36c9bf3a9f34f96ca7eb35583293ffd78278882c5dd53146
+            weights.bin: 88b3c628363e527c046b5d2eb68b96b865156c484f5bc78bb37a419c477e5c4a
+          board_status: supported
+      c1200:
+        parts:
+        - package: resnet18-cifar10-c1200
+          stage: null
+          path: model/c1200/resnet18-cifar10-c1200
+          config: conversion/configs/c1200/resnet18-cifar10-c1200/classify.yaml
+          benchmark: benchmarks/c1200/resnet18-cifar10-c1200/classify.md
+          model_uid: 2467899908
+          inputs:
+          - name: input
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 256
+            - 224
+            - 3
+            - 1
+          n_outputs: 1
+          size: 11263421
+          files:
+            resnet18.ModelGraph.bin: bfad4020b9e4489129fac7775a1e6af2d8dad6419671103a7db2712247825c08
+            resnet18.ModelGraph.bin.txt: f9f55ecc3dc81ac44e66051fa8c3a246cb6d36961e4ed7f5a3b3e3d8443b4bd5
+            resnet18.meta: fb46591352dcfb31341a196af674bcb1bfdf7141181ead16d685c5fbce8b0d10
+            resnet18.sdag.bin: 69e501ffdd6b8859495509fe282764d064af74d2ab331b503a1c98b494e0008c
+            weights.bin: 0eddf548b22c399afcb249bf04a9a0e4168f5e3beee5171f8be7ec76f347806d
+          board_status: supported
+  resnet34:
+    task: classify
+    chips:
+      a1000:
+        parts:
+        - package: resnet34-a1000
+          stage: null
+          path: model/a1000/resnet34-a1000
+          config: conversion/configs/a1000/resnet34-a1000/classify.yaml
+          benchmark: benchmarks/a1000/resnet34-a1000/classify.md
+          model_uid: 1821269297
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 256
+            - 224
+            - 3
+            - 1
+          n_outputs: 1
+          size: 21925251
+          files:
+            resnet34.ModelGraph.bin: bfad4020b9e4489129fac7775a1e6af2d8dad6419671103a7db2712247825c08
+            resnet34.ModelGraph.bin.txt: f9f55ecc3dc81ac44e66051fa8c3a246cb6d36961e4ed7f5a3b3e3d8443b4bd5
+            resnet34.meta: ed7d0cf98e1c1b6aba7f9427d8c19d830795b497eca0affe9737505ba67adc7a
+            resnet34.sdag.bin: af91b8ba208682045d03e43b9ad82cfc0087f8c7b922678c0f4917e64ec9dd08
+            weights.bin: ce4abad504cdd1be0645b8f66324eac1a6365a02577f611d52a353d1db05ee07
+          board_status: supported
+      c1200:
+        parts:
+        - package: resnet34-c1200
+          stage: null
+          path: model/c1200/resnet34-c1200
+          config: conversion/configs/c1200/resnet34-c1200/classify.yaml
+          benchmark: benchmarks/c1200/resnet34-c1200/classify.md
+          model_uid: 2062753385
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 256
+            - 224
+            - 3
+            - 1
+          n_outputs: 1
+          size: 21924929
+          files:
+            resnet34.ModelGraph.bin: bfad4020b9e4489129fac7775a1e6af2d8dad6419671103a7db2712247825c08
+            resnet34.ModelGraph.bin.txt: f9f55ecc3dc81ac44e66051fa8c3a246cb6d36961e4ed7f5a3b3e3d8443b4bd5
+            resnet34.meta: a00cecf6953ae691c2cce1590941a20c845f5178908e3c8eb507c40519dbd3fc
+            resnet34.sdag.bin: 89aa08c47f008dba0119ebba5b471cb37a0068359d9cfc605928a66175d4e902
+            weights.bin: c8f3f490078d1d5a07052f570b1470c6409133ba0d318f37b414b66466bd0483
+          board_status: supported
+  resnet34-cifar10:
+    task: classify
+    chips:
+      a1000:
+        parts:
+        - package: resnet34-cifar10-a1000
+          stage: null
+          path: model/a1000/resnet34-cifar10-a1000
+          config: conversion/configs/a1000/resnet34-cifar10-a1000/classify.yaml
+          benchmark: benchmarks/a1000/resnet34-cifar10-a1000/classify.md
+          model_uid: 2346924792
+          inputs:
+          - name: input
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 256
+            - 224
+            - 3
+            - 1
+          n_outputs: 1
+          size: 21409279
+          files:
+            resnet34.ModelGraph.bin: bfad4020b9e4489129fac7775a1e6af2d8dad6419671103a7db2712247825c08
+            resnet34.ModelGraph.bin.txt: f9f55ecc3dc81ac44e66051fa8c3a246cb6d36961e4ed7f5a3b3e3d8443b4bd5
+            resnet34.meta: da0918e57c335d5026046ff1f69a90bc48edc8ee9c5726a5d2033043decc58f1
+            resnet34.sdag.bin: 1deec059def2ac68129ab83716aee3ee805613c1e8cbb0f4d1586cd738b31271
+            weights.bin: 25779b089bfbdc947c634e2f78688e2eab69ac1dbadaafb02228100ce70dce52
+          board_status: supported
+      c1200:
+        parts:
+        - package: resnet34-cifar10-c1200
+          stage: null
+          path: model/c1200/resnet34-cifar10-c1200
+          config: conversion/configs/c1200/resnet34-cifar10-c1200/classify.yaml
+          benchmark: benchmarks/c1200/resnet34-cifar10-c1200/classify.md
+          model_uid: 3739512475
+          inputs:
+          - name: input
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 256
+            - 224
+            - 3
+            - 1
+          n_outputs: 1
+          size: 21408957
+          files:
+            resnet34.ModelGraph.bin: bfad4020b9e4489129fac7775a1e6af2d8dad6419671103a7db2712247825c08
+            resnet34.ModelGraph.bin.txt: f9f55ecc3dc81ac44e66051fa8c3a246cb6d36961e4ed7f5a3b3e3d8443b4bd5
+            resnet34.meta: b7767ab968cd4a1343de36ee86bbcf182fa6c65cbb4fd97cbbec958fc11ca2b9
+            resnet34.sdag.bin: 997ed8e9dbdf800aa4b486cb968c94e7f4e4548cb583334429c2ca84b412786a
+            weights.bin: 5231e75ed784f732160b728074d8700d7dc8eca584bf72dfabea327a60fbd176
+          board_status: supported

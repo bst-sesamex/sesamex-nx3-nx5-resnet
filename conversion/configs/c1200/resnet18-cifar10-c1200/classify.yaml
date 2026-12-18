@@ -1,0 +1,34 @@
+# BSTNNX 8.3.1 compile config for model/c1200/resnet18-cifar10-c1200/
+# Run from conversion/:  bstnnx_run --config configs/c1200/resnet18-cifar10-c1200/classify.yaml
+# BSTNNX 8.3.1 image calibration example.
+# Preprocessing: the mean, scale and color conversion below are applied by the input stage of the compiled model.
+# ONNX is included in assets/; supply representative calibration images.
+model_path: ./assets/resnet18/resnet18_cifar10.onnx
+model_name: resnet18
+result_dir: ./output/resnet18
+device_engine: C1200
+logging_level: INFO
+Quant:
+  inputs:
+  - name: input
+    data_reader_method: image_folder_data_reader
+    input_data_set_path: ./calibration_images/resnet18
+    image_process_config:
+      source_image_format: BGR
+      target_image_format: BGR
+      mean:
+      - 125.307
+      - 123.011
+      - 113.8575
+      scale:
+      - 0.019287109375
+      - 0.019775390625
+      - 0.01953125
+  size_limit: 50
+  accuracy_level: 1
+Backend:
+  net_batch_size: 1
+  partition:
+    partition_method: partition_greedy
+  emulation:
+    profiling_mode: 2
