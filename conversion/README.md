@@ -32,16 +32,16 @@ Paths in the scripts and configs are relative to `conversion/`; the export scrip
 
 ## Configs
 
-| Chip | Package | Config | Float model (`model_path`) | Shipped | Calibration input |
+| Platform | Package | Config | Float model (`model_path`) | Shipped | Calibration input |
 |-|-|-|-|-|-|
-| A1000 | `resnet18-a1000` | [configs/a1000/resnet18-a1000/classify.yaml](configs/a1000/resnet18-a1000/classify.yaml) | `./assets/resnet18/resnet18.onnx` | yes | images `./calibration_images/resnet18` |
-| C1200 | `resnet18-c1200` | [configs/c1200/resnet18-c1200/classify.yaml](configs/c1200/resnet18-c1200/classify.yaml) | `./assets/resnet18/resnet18.onnx` | yes | images `./calibration_images/resnet18` |
-| A1000 | `resnet18-cifar10-a1000` | [configs/a1000/resnet18-cifar10-a1000/classify.yaml](configs/a1000/resnet18-cifar10-a1000/classify.yaml) | `./assets/resnet18/resnet18_cifar10.onnx` | yes | images `./calibration_images/resnet18` |
-| C1200 | `resnet18-cifar10-c1200` | [configs/c1200/resnet18-cifar10-c1200/classify.yaml](configs/c1200/resnet18-cifar10-c1200/classify.yaml) | `./assets/resnet18/resnet18_cifar10.onnx` | yes | images `./calibration_images/resnet18` |
-| A1000 | `resnet34-a1000` | [configs/a1000/resnet34-a1000/classify.yaml](configs/a1000/resnet34-a1000/classify.yaml) | `./assets/resnet34/resnet34.onnx` | yes | images `./calibration_images/resnet34` |
-| C1200 | `resnet34-c1200` | [configs/c1200/resnet34-c1200/classify.yaml](configs/c1200/resnet34-c1200/classify.yaml) | `./assets/resnet34/resnet34.onnx` | yes | images `./calibration_images/resnet34` |
-| A1000 | `resnet34-cifar10-a1000` | [configs/a1000/resnet34-cifar10-a1000/classify.yaml](configs/a1000/resnet34-cifar10-a1000/classify.yaml) | `./assets/resnet34/resnet34_cifar10.onnx` | yes | images `./calibration_images/resnet34` |
-| C1200 | `resnet34-cifar10-c1200` | [configs/c1200/resnet34-cifar10-c1200/classify.yaml](configs/c1200/resnet34-cifar10-c1200/classify.yaml) | `./assets/resnet34/resnet34_cifar10.onnx` | yes | images `./calibration_images/resnet34` |
+| NX-3000-D008-M | `resnet18-a1000` | [configs/a1000/resnet18-a1000/classify.yaml](configs/a1000/resnet18-a1000/classify.yaml) | `./assets/resnet18/resnet18.onnx` | yes | images `./calibration_images/resnet18` |
+| NX-5000-D016-M | `resnet18-c1200` | [configs/c1200/resnet18-c1200/classify.yaml](configs/c1200/resnet18-c1200/classify.yaml) | `./assets/resnet18/resnet18.onnx` | yes | images `./calibration_images/resnet18` |
+| NX-3000-D008-M | `resnet18-cifar10-a1000` | [configs/a1000/resnet18-cifar10-a1000/classify.yaml](configs/a1000/resnet18-cifar10-a1000/classify.yaml) | `./assets/resnet18/resnet18_cifar10.onnx` | yes | images `./calibration_images/resnet18` |
+| NX-5000-D016-M | `resnet18-cifar10-c1200` | [configs/c1200/resnet18-cifar10-c1200/classify.yaml](configs/c1200/resnet18-cifar10-c1200/classify.yaml) | `./assets/resnet18/resnet18_cifar10.onnx` | yes | images `./calibration_images/resnet18` |
+| NX-3000-D008-M | `resnet34-a1000` | [configs/a1000/resnet34-a1000/classify.yaml](configs/a1000/resnet34-a1000/classify.yaml) | `./assets/resnet34/resnet34.onnx` | yes | images `./calibration_images/resnet34` |
+| NX-5000-D016-M | `resnet34-c1200` | [configs/c1200/resnet34-c1200/classify.yaml](configs/c1200/resnet34-c1200/classify.yaml) | `./assets/resnet34/resnet34.onnx` | yes | images `./calibration_images/resnet34` |
+| NX-3000-D008-M | `resnet34-cifar10-a1000` | [configs/a1000/resnet34-cifar10-a1000/classify.yaml](configs/a1000/resnet34-cifar10-a1000/classify.yaml) | `./assets/resnet34/resnet34_cifar10.onnx` | yes | images `./calibration_images/resnet34` |
+| NX-5000-D016-M | `resnet34-cifar10-c1200` | [configs/c1200/resnet34-cifar10-c1200/classify.yaml](configs/c1200/resnet34-cifar10-c1200/classify.yaml) | `./assets/resnet34/resnet34_cifar10.onnx` | yes | images `./calibration_images/resnet34` |
 
 ## Input format
 

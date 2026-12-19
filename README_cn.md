@@ -2,9 +2,9 @@
 
 # ResNet
 
-适用平台为 NX-3（Kalos 开发板，A1000 芯片）和 NX-5（Aura 开发板，C1200 芯片）。
+适用平台为 **NX-3000-D008-M** 和 **NX-5000-D016-M**。
 
-ResNet-18 / ResNet-34 图像分类：ImageNet-1k 模型（torchvision 权重）与 CIFAR-10 模型。模型由 BSTNNX 8.3.1 为黑芝麻 NX-3（A1000）与 NX-5（C1200）编译；本仓库提供编译后的模型包、Python 与 C++ 示例、转换配置和测试报告。
+ResNet-18 / ResNet-34 图像分类：ImageNet-1k 模型（torchvision 权重）与 CIFAR-10 模型。模型由 BSTNNX 8.3.1 为这两个平台编译。本仓库提供编译后的模型包、Python 与 C++ 示例、转换配置和测试报告。
 
 ## 概述
 
@@ -27,7 +27,7 @@ ResNet-18 / ResNet-34 图像分类：ImageNet-1k 模型（torchvision 权重）�
 
 ## 支持的模型
 
-| 模型 | 任务 | 输入 | 段数 | NX-3（A1000）折算 FPS | NX-5（C1200）折算 FPS |
+| 模型 | 任务 | 输入 | 段数 | NX-3000-D008-M (FPS) | NX-5000-D016-M (FPS) |
 |-|-|-|-:|-:|-:|
 | `resnet18` | 图像分类 | 1x3x224x224 | 1 | [510.21](benchmarks/a1000/resnet18-a1000/classify.md) | [817.96](benchmarks/c1200/resnet18-c1200/classify.md) |
 | `resnet18-cifar10` | 图像分类 | 1x3x224x224 | 1 | [526.83](benchmarks/a1000/resnet18-cifar10-a1000/classify.md) | [856.55](benchmarks/c1200/resnet18-cifar10-c1200/classify.md) |
@@ -38,7 +38,7 @@ ResNet-18 / ResNet-34 图像分类：ImageNet-1k 模型（torchvision 权重）�
 
 ## 精度
 
-| 模型 | 评测集 | 指标 | FP32（ONNX Runtime） | NX-3（A1000）INT8 | NX-5（C1200）INT8 |
+| 模型 | 评测集 | 指标 | FP32（ONNX Runtime） | NX-3000-D008-M (INT8) | NX-5000-D016-M (INT8) |
 |-|-|-|-:|-:|-:|
 | `resnet18` | ImageNet-1k val（100 张） | Top-1 / Top-5 (%) | 64.0 / 82.0 | 64.0 / 81.0 | 64.0 / 81.0 |
 | `resnet18-cifar10` | CIFAR-10 test（前 1000 张） | Top-1 (%) | 90.2 | 89.3 | 89.3 |
@@ -49,16 +49,16 @@ INT8 结果为板端实测；FP32 参考为浮点 ONNX 模型在 ONNX Runtime �
 
 ## 模型包
 
-| 芯片 | 模型 | 包目录（按执行顺序） | 大小 | 编译配置 | 测试报告 |
+| 平台 | 模型 | 包目录（按执行顺序） | 大小 | 编译配置 | 测试报告 |
 |-|-|-|-:|-|-|
-| A1000 | `resnet18` | `resnet18-a1000` | 11.2 MiB | [1](conversion/configs/a1000/resnet18-a1000/classify.yaml) | [1](benchmarks/a1000/resnet18-a1000/classify.md) |
-| C1200 | `resnet18` | `resnet18-c1200` | 11.2 MiB | [1](conversion/configs/c1200/resnet18-c1200/classify.yaml) | [1](benchmarks/c1200/resnet18-c1200/classify.md) |
-| A1000 | `resnet18-cifar10` | `resnet18-cifar10-a1000` | 10.7 MiB | [1](conversion/configs/a1000/resnet18-cifar10-a1000/classify.yaml) | [1](benchmarks/a1000/resnet18-cifar10-a1000/classify.md) |
-| C1200 | `resnet18-cifar10` | `resnet18-cifar10-c1200` | 10.7 MiB | [1](conversion/configs/c1200/resnet18-cifar10-c1200/classify.yaml) | [1](benchmarks/c1200/resnet18-cifar10-c1200/classify.md) |
-| A1000 | `resnet34` | `resnet34-a1000` | 20.9 MiB | [1](conversion/configs/a1000/resnet34-a1000/classify.yaml) | [1](benchmarks/a1000/resnet34-a1000/classify.md) |
-| C1200 | `resnet34` | `resnet34-c1200` | 20.9 MiB | [1](conversion/configs/c1200/resnet34-c1200/classify.yaml) | [1](benchmarks/c1200/resnet34-c1200/classify.md) |
-| A1000 | `resnet34-cifar10` | `resnet34-cifar10-a1000` | 20.4 MiB | [1](conversion/configs/a1000/resnet34-cifar10-a1000/classify.yaml) | [1](benchmarks/a1000/resnet34-cifar10-a1000/classify.md) |
-| C1200 | `resnet34-cifar10` | `resnet34-cifar10-c1200` | 20.4 MiB | [1](conversion/configs/c1200/resnet34-cifar10-c1200/classify.yaml) | [1](benchmarks/c1200/resnet34-cifar10-c1200/classify.md) |
+| NX-3000-D008-M | `resnet18` | `resnet18-a1000` | 11.2 MiB | [1](conversion/configs/a1000/resnet18-a1000/classify.yaml) | [1](benchmarks/a1000/resnet18-a1000/classify.md) |
+| NX-5000-D016-M | `resnet18` | `resnet18-c1200` | 11.2 MiB | [1](conversion/configs/c1200/resnet18-c1200/classify.yaml) | [1](benchmarks/c1200/resnet18-c1200/classify.md) |
+| NX-3000-D008-M | `resnet18-cifar10` | `resnet18-cifar10-a1000` | 10.7 MiB | [1](conversion/configs/a1000/resnet18-cifar10-a1000/classify.yaml) | [1](benchmarks/a1000/resnet18-cifar10-a1000/classify.md) |
+| NX-5000-D016-M | `resnet18-cifar10` | `resnet18-cifar10-c1200` | 10.7 MiB | [1](conversion/configs/c1200/resnet18-cifar10-c1200/classify.yaml) | [1](benchmarks/c1200/resnet18-cifar10-c1200/classify.md) |
+| NX-3000-D008-M | `resnet34` | `resnet34-a1000` | 20.9 MiB | [1](conversion/configs/a1000/resnet34-a1000/classify.yaml) | [1](benchmarks/a1000/resnet34-a1000/classify.md) |
+| NX-5000-D016-M | `resnet34` | `resnet34-c1200` | 20.9 MiB | [1](conversion/configs/c1200/resnet34-c1200/classify.yaml) | [1](benchmarks/c1200/resnet34-c1200/classify.md) |
+| NX-3000-D008-M | `resnet34-cifar10` | `resnet34-cifar10-a1000` | 20.4 MiB | [1](conversion/configs/a1000/resnet34-cifar10-a1000/classify.yaml) | [1](benchmarks/a1000/resnet34-cifar10-a1000/classify.md) |
+| NX-5000-D016-M | `resnet34-cifar10` | `resnet34-cifar10-c1200` | 20.4 MiB | [1](conversion/configs/c1200/resnet34-cifar10-c1200/classify.yaml) | [1](benchmarks/c1200/resnet34-cifar10-c1200/classify.md) |
 
 模型包在本仓库 `model/<芯片>/<包目录>/` 下，克隆后可直接在板端使用。执行 `sh tools/verify.sh --chip <芯片> <模型>` 按 `manifest.yaml` 校验每个文件的 SHA256。
 
@@ -90,7 +90,7 @@ sh tools/install_pybsnn.sh "$PYBSNN_WHEEL"
 ```
 
 ```bash
-# 板端，在仓库根目录执行（在 A1000 平台上使用 --chip a1000）
+# 板端，在仓库根目录执行（在 NX-3000-D008-M 平台上使用 --chip a1000）
 python3 tools/zoo.py list
 sh tools/verify.sh --chip c1200 resnet18
 sh tools/run.sh resnet18 --chip c1200

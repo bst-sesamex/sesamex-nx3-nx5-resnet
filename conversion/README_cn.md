@@ -32,16 +32,16 @@ bstnnx_run --config configs/c1200/resnet18-c1200/classify.yaml
 
 ## 编译配置
 
-| 芯片 | 包目录 | 配置 | 浮点模型（`model_path`） | 随附 | 校准输入 |
+| 平台 | 包目录 | 配置 | 浮点模型（`model_path`） | 随附 | 校准输入 |
 |-|-|-|-|-|-|
-| A1000 | `resnet18-a1000` | [configs/a1000/resnet18-a1000/classify.yaml](configs/a1000/resnet18-a1000/classify.yaml) | `./assets/resnet18/resnet18.onnx` | 是 | 图像 `./calibration_images/resnet18` |
-| C1200 | `resnet18-c1200` | [configs/c1200/resnet18-c1200/classify.yaml](configs/c1200/resnet18-c1200/classify.yaml) | `./assets/resnet18/resnet18.onnx` | 是 | 图像 `./calibration_images/resnet18` |
-| A1000 | `resnet18-cifar10-a1000` | [configs/a1000/resnet18-cifar10-a1000/classify.yaml](configs/a1000/resnet18-cifar10-a1000/classify.yaml) | `./assets/resnet18/resnet18_cifar10.onnx` | 是 | 图像 `./calibration_images/resnet18` |
-| C1200 | `resnet18-cifar10-c1200` | [configs/c1200/resnet18-cifar10-c1200/classify.yaml](configs/c1200/resnet18-cifar10-c1200/classify.yaml) | `./assets/resnet18/resnet18_cifar10.onnx` | 是 | 图像 `./calibration_images/resnet18` |
-| A1000 | `resnet34-a1000` | [configs/a1000/resnet34-a1000/classify.yaml](configs/a1000/resnet34-a1000/classify.yaml) | `./assets/resnet34/resnet34.onnx` | 是 | 图像 `./calibration_images/resnet34` |
-| C1200 | `resnet34-c1200` | [configs/c1200/resnet34-c1200/classify.yaml](configs/c1200/resnet34-c1200/classify.yaml) | `./assets/resnet34/resnet34.onnx` | 是 | 图像 `./calibration_images/resnet34` |
-| A1000 | `resnet34-cifar10-a1000` | [configs/a1000/resnet34-cifar10-a1000/classify.yaml](configs/a1000/resnet34-cifar10-a1000/classify.yaml) | `./assets/resnet34/resnet34_cifar10.onnx` | 是 | 图像 `./calibration_images/resnet34` |
-| C1200 | `resnet34-cifar10-c1200` | [configs/c1200/resnet34-cifar10-c1200/classify.yaml](configs/c1200/resnet34-cifar10-c1200/classify.yaml) | `./assets/resnet34/resnet34_cifar10.onnx` | 是 | 图像 `./calibration_images/resnet34` |
+| NX-3000-D008-M | `resnet18-a1000` | [configs/a1000/resnet18-a1000/classify.yaml](configs/a1000/resnet18-a1000/classify.yaml) | `./assets/resnet18/resnet18.onnx` | 是 | 图像 `./calibration_images/resnet18` |
+| NX-5000-D016-M | `resnet18-c1200` | [configs/c1200/resnet18-c1200/classify.yaml](configs/c1200/resnet18-c1200/classify.yaml) | `./assets/resnet18/resnet18.onnx` | 是 | 图像 `./calibration_images/resnet18` |
+| NX-3000-D008-M | `resnet18-cifar10-a1000` | [configs/a1000/resnet18-cifar10-a1000/classify.yaml](configs/a1000/resnet18-cifar10-a1000/classify.yaml) | `./assets/resnet18/resnet18_cifar10.onnx` | 是 | 图像 `./calibration_images/resnet18` |
+| NX-5000-D016-M | `resnet18-cifar10-c1200` | [configs/c1200/resnet18-cifar10-c1200/classify.yaml](configs/c1200/resnet18-cifar10-c1200/classify.yaml) | `./assets/resnet18/resnet18_cifar10.onnx` | 是 | 图像 `./calibration_images/resnet18` |
+| NX-3000-D008-M | `resnet34-a1000` | [configs/a1000/resnet34-a1000/classify.yaml](configs/a1000/resnet34-a1000/classify.yaml) | `./assets/resnet34/resnet34.onnx` | 是 | 图像 `./calibration_images/resnet34` |
+| NX-5000-D016-M | `resnet34-c1200` | [configs/c1200/resnet34-c1200/classify.yaml](configs/c1200/resnet34-c1200/classify.yaml) | `./assets/resnet34/resnet34.onnx` | 是 | 图像 `./calibration_images/resnet34` |
+| NX-3000-D008-M | `resnet34-cifar10-a1000` | [configs/a1000/resnet34-cifar10-a1000/classify.yaml](configs/a1000/resnet34-cifar10-a1000/classify.yaml) | `./assets/resnet34/resnet34_cifar10.onnx` | 是 | 图像 `./calibration_images/resnet34` |
+| NX-5000-D016-M | `resnet34-cifar10-c1200` | [configs/c1200/resnet34-cifar10-c1200/classify.yaml](configs/c1200/resnet34-cifar10-c1200/classify.yaml) | `./assets/resnet34/resnet34_cifar10.onnx` | 是 | 图像 `./calibration_images/resnet34` |
 
 ## 输入格式
 

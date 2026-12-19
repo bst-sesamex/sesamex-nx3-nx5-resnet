@@ -2,9 +2,9 @@ English | [简体中文](./README_cn.md)
 
 # ResNet
 
-Target platforms are NX-3 (Kalos board, A1000 chip) and NX-5 (Aura board, C1200 chip).
+Supported platforms: **NX-3000-D008-M** and **NX-5000-D016-M**.
 
-Image classification with ResNet-18 and ResNet-34: ImageNet-1k models (torchvision weights) and CIFAR-10 models. The models are compiled with BSTNNX 8.3.1 for Black Sesame NX-3 (A1000) and NX-5 (C1200); this repository provides the compiled packages, Python and C++ samples, conversion configs and test reports.
+Image classification with ResNet-18 and ResNet-34: ImageNet-1k models (torchvision weights) and CIFAR-10 models. The models are compiled with BSTNNX 8.3.1 for both platforms. This repository provides the compiled packages, Python and C++ samples, conversion configs and test reports.
 
 ## Overview
 
@@ -27,7 +27,7 @@ Training code is not part of this repository.
 
 ## Supported models
 
-| Model | Task | Input | Parts | NX-3 (A1000) equivalent FPS | NX-5 (C1200) equivalent FPS |
+| Model | Task | Input | Parts | NX-3000-D008-M (FPS) | NX-5000-D016-M (FPS) |
 |-|-|-|-:|-:|-:|
 | `resnet18` | Image classification | 1x3x224x224 | 1 | [510.21](benchmarks/a1000/resnet18-a1000/classify.md) | [817.96](benchmarks/c1200/resnet18-c1200/classify.md) |
 | `resnet18-cifar10` | Image classification | 1x3x224x224 | 1 | [526.83](benchmarks/a1000/resnet18-cifar10-a1000/classify.md) | [856.55](benchmarks/c1200/resnet18-cifar10-c1200/classify.md) |
@@ -38,7 +38,7 @@ Each package runs with random inputs and batch size 1. After one warm-up, a mono
 
 ## Accuracy
 
-| Model | Dataset | Metric | FP32 (ONNX Runtime) | NX-3 (A1000) INT8 | NX-5 (C1200) INT8 |
+| Model | Dataset | Metric | FP32 (ONNX Runtime) | NX-3000-D008-M (INT8) | NX-5000-D016-M (INT8) |
 |-|-|-|-:|-:|-:|
 | `resnet18` | ImageNet-1k val (100 images) | Top-1 / Top-5 (%) | 64.0 / 82.0 | 64.0 / 81.0 | 64.0 / 81.0 |
 | `resnet18-cifar10` | CIFAR-10 test (first 1000 images) | Top-1 (%) | 90.2 | 89.3 | 89.3 |
@@ -49,16 +49,16 @@ INT8 results are measured on the boards; the FP32 reference runs the float ONNX 
 
 ## Model packages
 
-| Chip | Model | Package directories (execution order) | Size | Config | Report |
+| Platform | Model | Package directories (execution order) | Size | Config | Report |
 |-|-|-|-:|-|-|
-| A1000 | `resnet18` | `resnet18-a1000` | 11.2 MiB | [1](conversion/configs/a1000/resnet18-a1000/classify.yaml) | [1](benchmarks/a1000/resnet18-a1000/classify.md) |
-| C1200 | `resnet18` | `resnet18-c1200` | 11.2 MiB | [1](conversion/configs/c1200/resnet18-c1200/classify.yaml) | [1](benchmarks/c1200/resnet18-c1200/classify.md) |
-| A1000 | `resnet18-cifar10` | `resnet18-cifar10-a1000` | 10.7 MiB | [1](conversion/configs/a1000/resnet18-cifar10-a1000/classify.yaml) | [1](benchmarks/a1000/resnet18-cifar10-a1000/classify.md) |
-| C1200 | `resnet18-cifar10` | `resnet18-cifar10-c1200` | 10.7 MiB | [1](conversion/configs/c1200/resnet18-cifar10-c1200/classify.yaml) | [1](benchmarks/c1200/resnet18-cifar10-c1200/classify.md) |
-| A1000 | `resnet34` | `resnet34-a1000` | 20.9 MiB | [1](conversion/configs/a1000/resnet34-a1000/classify.yaml) | [1](benchmarks/a1000/resnet34-a1000/classify.md) |
-| C1200 | `resnet34` | `resnet34-c1200` | 20.9 MiB | [1](conversion/configs/c1200/resnet34-c1200/classify.yaml) | [1](benchmarks/c1200/resnet34-c1200/classify.md) |
-| A1000 | `resnet34-cifar10` | `resnet34-cifar10-a1000` | 20.4 MiB | [1](conversion/configs/a1000/resnet34-cifar10-a1000/classify.yaml) | [1](benchmarks/a1000/resnet34-cifar10-a1000/classify.md) |
-| C1200 | `resnet34-cifar10` | `resnet34-cifar10-c1200` | 20.4 MiB | [1](conversion/configs/c1200/resnet34-cifar10-c1200/classify.yaml) | [1](benchmarks/c1200/resnet34-cifar10-c1200/classify.md) |
+| NX-3000-D008-M | `resnet18` | `resnet18-a1000` | 11.2 MiB | [1](conversion/configs/a1000/resnet18-a1000/classify.yaml) | [1](benchmarks/a1000/resnet18-a1000/classify.md) |
+| NX-5000-D016-M | `resnet18` | `resnet18-c1200` | 11.2 MiB | [1](conversion/configs/c1200/resnet18-c1200/classify.yaml) | [1](benchmarks/c1200/resnet18-c1200/classify.md) |
+| NX-3000-D008-M | `resnet18-cifar10` | `resnet18-cifar10-a1000` | 10.7 MiB | [1](conversion/configs/a1000/resnet18-cifar10-a1000/classify.yaml) | [1](benchmarks/a1000/resnet18-cifar10-a1000/classify.md) |
+| NX-5000-D016-M | `resnet18-cifar10` | `resnet18-cifar10-c1200` | 10.7 MiB | [1](conversion/configs/c1200/resnet18-cifar10-c1200/classify.yaml) | [1](benchmarks/c1200/resnet18-cifar10-c1200/classify.md) |
+| NX-3000-D008-M | `resnet34` | `resnet34-a1000` | 20.9 MiB | [1](conversion/configs/a1000/resnet34-a1000/classify.yaml) | [1](benchmarks/a1000/resnet34-a1000/classify.md) |
+| NX-5000-D016-M | `resnet34` | `resnet34-c1200` | 20.9 MiB | [1](conversion/configs/c1200/resnet34-c1200/classify.yaml) | [1](benchmarks/c1200/resnet34-c1200/classify.md) |
+| NX-3000-D008-M | `resnet34-cifar10` | `resnet34-cifar10-a1000` | 20.4 MiB | [1](conversion/configs/a1000/resnet34-cifar10-a1000/classify.yaml) | [1](benchmarks/a1000/resnet34-cifar10-a1000/classify.md) |
+| NX-5000-D016-M | `resnet34-cifar10` | `resnet34-cifar10-c1200` | 20.4 MiB | [1](conversion/configs/c1200/resnet34-cifar10-c1200/classify.yaml) | [1](benchmarks/c1200/resnet34-cifar10-c1200/classify.md) |
 
 The model packages are stored in this repository under `model/<chip>/<package>/` and can be used on the board right after cloning. Run `sh tools/verify.sh --chip <chip> <model>` to check every file against the SHA256 in `manifest.yaml`.
 
@@ -90,7 +90,7 @@ sh tools/install_pybsnn.sh "$PYBSNN_WHEEL"
 ```
 
 ```bash
-# On the board, from the repository root (use --chip a1000 on NX-3)
+# On the board, from the repository root (use --chip a1000 on NX-3000-D008-M)
 python3 tools/zoo.py list
 sh tools/verify.sh --chip c1200 resnet18
 sh tools/run.sh resnet18 --chip c1200
